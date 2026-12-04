@@ -5,6 +5,11 @@
 import { POINTS_PER_WORD, RARE_BONUS, RARE_LETTERS, ROUND_SECONDS, WORD_LEN } from './config.js';
 import { diffCount, isWord, neighbours, randomWord } from './words.js';
 
+// Re-exported for shots.js (the ?shot= staging scenes), which stages rounds
+// through the rules module. Without this the browser module graph fails to
+// load and the game never renders (found by headless screenshot check).
+export { neighbours };
+
 export const SCREEN_TITLE = 'title';
 export const SCREEN_PLAY = 'play';
 export const SCREEN_OVER = 'over';

@@ -80,7 +80,7 @@ function drawTitle(ctx, world) {
     '      a rare letter: J, Q, X or Z. The chain is the score.',
   ];
   rules.forEach((line, i) => text(ctx, line, FIELD.width / 2, 300 + i * 34, 22, COLORS.ink, 'normal'));
-  text(ctx, 'Type letters or click the tiles · Enter to play a word · Backspace to erase', FIELD.width / 2, 460, 22, COLORS.dim, 'normal');
+  text(ctx, 'Type letters or click tiles · Enter plays · Backspace erases', FIELD.width / 2, 460, 22, COLORS.dim, 'normal');
   boxes.push(button(ctx, FIELD.width / 2, 540, 260, 72, '▶  START', 'start', true));
   if (world.best > 0) text(ctx, `Best score: ${world.best}`, FIELD.width / 2, 660, 24, COLORS.dim);
   text(ctx, 'A word-chain game — no two rounds deal the same chain.', FIELD.width / 2, 700, 20, COLORS.dim, 'normal');
@@ -132,7 +132,7 @@ function drawOver(ctx, world) {
   stats.forEach((line, i) => text(ctx, line, FIELD.width / 2, 280 + i * 40, 26, COLORS.dim, 'normal'));
   if (world.chain.length > 0) {
     text(ctx, 'YOUR CHAIN', FIELD.width / 2, 430, 22, COLORS.blue);
-    const shown = world.chain.slice(-12);
+    const shown = world.chain.slice(-8); // keep the row inside the frame
     text(ctx, shown.join('  →  '), FIELD.width / 2, 470, 24, COLORS.ink, 'bold');
     text(ctx, `→ ${world.target}`, FIELD.width / 2, 510, 24, COLORS.green, 'bold');
   }
